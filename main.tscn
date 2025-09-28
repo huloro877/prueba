@@ -1,0 +1,484 @@
+[gd_scene load_steps=12 format=4 uid="uid://s73b8ead6krr"]
+
+[ext_resource type="Texture2D" uid="uid://ww1ydx3amnys" path="res://pixil-frame-0 (1).png" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://tin4jq5vouv8" path="res://JungleTileMap.png" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://bbov8h1pvfcpy" path="res://pixilart-drawing (2).png" id="3_h2yge"]
+
+[sub_resource type="GDScript" id="GDScript_1bvp3"]
+resource_name = "basic movement"
+script/source = "extends CharacterBody2D
+
+
+const SPEED = 300.0
+const JUMP_VELOCITY = -400.0
+
+
+func _physics_process(delta: float) -> void:
+	# Add the gravity.
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+	# Handle jump.
+	if Input.is_action_just_pressed(\"jump\") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+
+	# Get the input direction and handle the movement/deceleration.
+	# As good practice, you should replace UI actions with custom gameplay actions.
+	var direction := Input.get_axis(\"left\", \"right\")
+	if direction:
+		velocity.x = direction * SPEED
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+
+	move_and_slide()
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(43.5, 94)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1bvp3"]
+texture = ExtResource("2_0xm2m")
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:1/0 = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -1.7985878, 8, -4.856186, 0, -1.7985878, -8)
+6:1/0 = 0
+6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -4.6763268, 8, -8, 8)
+7:1/0 = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -4.6763268, 8, -8, 8)
+8:1/0 = 0
+8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -5.935339, -8, -3.956892, 0.35971832, -6.115196, 8, -8, 8)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+4:2/0 = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+4:3/0 = 0
+4:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+5:3/0 = 0
+5:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.4749146, -8, -6.6547737, 8, -8, 8, -8, -8)
+6:3/0 = 0
+6:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+6:4/0 = 0
+6:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+8:4/0 = 0
+8:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+9:4/0 = 0
+9:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+1:5/0 = 0
+1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-1.4388695, -0.35971642, 8, -5.755479, 8, 8, -8, 8, -8, 4.856186)
+2:5/0 = 0
+2:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:5/0 = 0
+3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6.2950544, 1.7985878, -0.71943474, 8, 3.7770348, 8, 8, -8, 8)
+6:5/0 = 0
+6:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 5.5756187, -4.856185, 0.35971832, -3.2374563, -4.6763268, -5.5756197)
+8:5/0 = 0
+8:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+0:6/0 = 0
+0:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+1:6/0 = 0
+1:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+2:6/0 = 0
+2:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+3:6/0 = 0
+3:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+4:6/0 = 0
+4:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+6:6/0 = 0
+6:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+7:6/0 = 0
+7:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+8:6/0 = 0
+8:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+1:7/0 = 0
+1:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+2:7/0 = 0
+2:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+3:7/0 = 0
+3:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+4:7/0 = 0
+4:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+6:7/0 = 0
+6:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+1:8/0 = 0
+1:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -6.4749136, 8, 4.136751, 3.4173164, 0.35971832, 1.4388695, 8, -1.978445, 8, -3.5971737, -5.755479)
+2:8/0 = 0
+2:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -6.4749136, 8, 2.6978817, -8, 2.6978817, -8, -6.2950544)
+3:8/0 = 0
+3:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(2.3381634, -5.036044, 3.057598, -0.8992939, 0.71943474, 4.136751, -8, 2.6978817, -8, -5.935337)
+4:8/0 = 0
+4:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+5:8/0 = 0
+5:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+6:8/0 = 0
+6:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+8:8/0 = 0
+8:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.5395775, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_lquwl"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_1bvp3")
+
+[sub_resource type="GDScript" id="GDScript_lquwl"]
+resource_name = "Coin.gd"
+script/source = "extends Area2D
+
+@export var game_manager: Node
+
+func _ready() -> void:
+	connect(\"body_entered\", Callable(self, \"_on_body_entered\"))
+
+func _on_body_entered(body: Node) -> void:
+	if body.is_in_group(\"Player\"):
+		GameManager.add_coin()
+		queue_free()
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(23, 30)
+
+[sub_resource type="GDScript" id="GDScript_h2yge"]
+resource_name = "UI.gd"
+script/source = "extends CanvasLayer
+
+@onready var coin_label: Label = $CoinLabel
+
+func _ready() -> void:
+	update_coin_count()
+	GameManager.coin_changed.connect(update_coin_count)
+
+func update_coin_count() -> void:
+	coin_label.text = \"Coins: \" + str(GameManager.coin_count)
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_h2yge"]
+
+[node name="MainScene" type="Node2D"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." groups=["Player"]]
+position = Vector2(155, 12)
+script = SubResource("GDScript_1bvp3")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" groups=["Player"]]
+texture_filter = 1
+position = Vector2(-4.0000076, -8.000003)
+scale = Vector2(5.7000003, 5.5)
+texture = ExtResource("1_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" groups=["Player"]]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_h2yge")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" groups=["Player"]]
+position = Vector2(-1, 0)
+
+[node name="TerrainTileMapLayer" type="TileMapLayer" parent="."]
+position = Vector2(-10, -10)
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAD9/wMAAAADAAEAAAD+/wMAAAADAAEAAAD//wMAAAADAAEAAAAAAAMAAAADAAEAAAABAAMAAAADAAEAAAACAAMAAAADAAEAAAADAAMAAAADAAEAAAAEAAMAAAADAAEAAAAFAAMAAAADAAEAAAAGAAMAAAADAAEAAAAHAAMAAAADAAEAAAAIAAMAAAADAAEAAAAJAAMAAAADAAEAAAAKAAMAAAADAAEAAAALAAMAAAADAAEAAAAMAAMAAAADAAEAAAANAAMAAAADAAEAAAAOAAMAAAAEAAEAAAD8/wMAAAACAAEAAAAWAAkAAAACAAEAAAAXAAkAAAADAAEAAAAYAAkAAAADAAEAAAAZAAkAAAADAAEAAAAaAAkAAAADAAEAAAAbAAkAAAADAAEAAAAcAAkAAAADAAEAAAAdAAkAAAADAAEAAAAeAAkAAAADAAEAAAAfAAkAAAADAAEAAAAgAAkAAAADAAEAAAAhAAkAAAADAAEAAAAiAAkAAAADAAEAAAAjAAkAAAADAAEAAAAkAAkAAAADAAEAAAAlAAkAAAADAAEAAAAmAAkAAAADAAEAAAAnAAkAAAADAAEAAAAoAAkAAAADAAEAAAApAAkAAAADAAEAAAAqAAkAAAAEAAEAAAAyAAYAAAADAAEAAAAzAAYAAAADAAEAAAA0AAYAAAADAAEAAAA1AAYAAAADAAEAAAA2AAYAAAADAAEAAAA3AAUAAAACAAEAAAA4AAQAAAACAAEAAAA5AAMAAAACAAEAAAA7AAIAAAACAAEAAABDAAAAAAAAAAYAAAA3AAYAAAAGAAgAAAA4AAUAAAAGAAgAAAA5AAQAAAAGAAgAAAA6AAMAAAADAAEAAAA7AAMAAAAGAAgAAABEAAAAAAADAAEAAABFAAAAAAADAAEAAABGAP7/AAACAAEAAABGAAAAAAAGAAgAAABHAP7/AAAGAAgAAABGAP//AAACAAIAAABCAPP/AAAEAAEAAABBAPP/AAADAAEAAABAAPP/AAADAAEAAAA/APP/AAADAAEAAAA+APP/AAADAAEAAAA9APP/AAADAAEAAAA8APP/AAADAAEAAAA7APP/AAACAAEAAAAxAAYAAAACAAEAAAAxAAcAAAAGAAgAAAAwAAcAAAADAAEAAAAvAAcAAAAAAAYAAAA+AAEAAAAFAAEAAAA/AAEAAAAIAAEAAABHAP3/AAACAAEAAABIAPz/AAACAAEAAABIAP3/AAAGAAgAAABDAPT/AAAEAAEAAABCAPT/AAAEAAgAAABGAPb/AAAGAAMAAABJAPz/AAAGAAgAAABJAPv/AAACAAIAAABJAPr/AAACAAEAAABKAPr/AAAGAAgAAABKAPn/AAACAAIAAABKAPj/AAACAAEAAABGAPf/AAAGAAUAAAA0APP/AAAEAAEAAAAzAPP/AAADAAEAAAAyAPP/AAADAAEAAAAxAPP/AAADAAEAAAAvAPP/AAACAAEAAAAwAPP/AAADAAEAAAAsAPL/AAAEAAEAAAArAPL/AAADAAEAAAAqAPL/AAACAAEAAAAlAPD/AAACAAEAAAAmAPD/AAADAAEAAAAnAPD/AAAEAAEAAAAgAO7/AAACAAEAAAAhAO7/AAADAAEAAAAiAO7/AAAEAAEAAAAaAO//AAACAAEAAAAbAO//AAADAAEAAAAcAO//AAAEAAEAAAATAO//AAACAAEAAAAUAO//AAADAAEAAAAVAO//AAAEAAEAAAAQAPD/AAABAAUAAAAPAPH/AAABAAUAAAAOAPL/AAABAAUAAAANAPP/AAABAAUAAAAMAPT/AAABAAUAAAALAPX/AAABAAUAAAAKAPb/AAADAAEAAAAJAPb/AAADAAEAAAAIAPb/AAADAAEAAAAHAPb/AAADAAEAAAAGAPb/AAADAAEAAAAFAPb/AAADAAEAAAAEAPb/AAADAAEAAAADAPb/AAADAAEAAAACAPb/AAADAAEAAAABAPb/AAADAAEAAAAAAPb/AAADAAEAAAD///b/AAACAAEAAAAOAPP/AAAGAAgAAAANAPT/AAAGAAgAAAAMAPX/AAAGAAgAAAAPAPL/AAAGAAgAAAAQAPH/AAAGAAgAAAALAPb/AAAGAAgAAAD6//f/AAAEAAEAAAD5//f/AAADAAEAAAD4//f/AAADAAEAAAD3//f/AAADAAEAAAD2//f/AAADAAEAAAD1//f/AAADAAEAAAD0//f/AAADAAEAAADz//f/AAADAAEAAADy//f/AAADAAEAAADx//f/AAADAAEAAADw//f/AAADAAEAAADv//f/AAADAAEAAADu//f/AAACAAEAAADq//X/AAAEAAEAAADp//X/AAADAAEAAADo//X/AAADAAEAAADn//X/AAADAAEAAADm//X/AAADAAEAAADl//X/AAADAAEAAADk//X/AAADAAEAAADj//X/AAADAAEAAADi//X/AAADAAEAAADh//X/AAACAAEAAADa/+3/AAADAAIAAADa/+7/AAADAAIAAADa/+//AAADAAIAAADa//D/AAADAAIAAADa//H/AAADAAIAAADb//D/AAADAAIAAADc/+//AAADAAIAAADZ//D/AAADAAIAAADY/+//AAADAAIAAADa/+z/AAADAAIAAADa/+v/AAADAAIAAADa/wYAAAAEAAEAAADZ/wYAAAADAAEAAADY/wYAAAADAAEAAADX/wYAAAADAAEAAADW/wYAAAADAAEAAADV/wYAAAADAAEAAADU/wYAAAADAAEAAADT/wYAAAADAAEAAADS/wYAAAADAAEAAADR/wYAAAADAAEAAADQ/wYAAAADAAEAAADP/wYAAAADAAEAAADO/wYAAAADAAEAAADN/wYAAAADAAEAAADM/wYAAAADAAEAAADL/wYAAAADAAEAAADK/wYAAAADAAEAAADJ/wYAAAADAAEAAADI/wYAAAADAAEAAADH/wYAAAADAAEAAADG/wYAAAACAAEAAADA/wQAAAAFAAEAAADB/wQAAAAGAAEAAADC/wQAAAAHAAEAAAC8/wIAAAAFAAEAAAC9/wIAAAAGAAEAAAC+/wIAAAAHAAEAAAC3/wAAAAAFAAEAAAC4/wAAAAAGAAEAAAC5/wAAAAAHAAEAAACy/wEAAAADAAUAAACx/wAAAAADAAUAAACw////AAADAAUAAACv//7/AAADAAUAAACu//3/AAADAAUAAACt//z/AAADAAUAAACs//v/AAADAAUAAACr//r/AAADAAUAAACq//n/AAADAAUAAACp//j/AAADAAUAAACo//f/AAADAAUAAACx/wEAAAAEAAgAAACw/wAAAAAEAAgAAACv////AAAEAAgAAACu//7/AAAEAAgAAACt//3/AAAEAAgAAACs//z/AAAEAAgAAACr//v/AAAEAAgAAACq//r/AAAEAAgAAACp//n/AAAEAAgAAACo//j/AAAEAAgAAACn//f/AAAEAAgAAACh//L/AAADAAEAAACg//L/AAADAAEAAACf//L/AAADAAEAAACe//L/AAADAAEAAACd//L/AAADAAEAAACc//L/AAADAAEAAACb//L/AAADAAEAAACa//L/AAADAAEAAACZ//L/AAADAAEAAACY//L/AAADAAEAAACX//L/AAADAAEAAACW//L/AAADAAEAAACV//L/AAADAAEAAACU//L/AAADAAEAAACT//L/AAADAAEAAACS//L/AAADAAEAAACR//L/AAADAAEAAACQ//L/AAADAAEAAACP//L/AAADAAEAAACO//L/AAADAAEAAACN//L/AAADAAEAAACM//L/AAADAAEAAACL//L/AAADAAEAAACK//L/AAADAAEAAAAMAPr/AAADAAIAAAANAPr/AAADAAIAAAAOAPr/AAADAAIAAAAPAPr/AAADAAIAAAAQAPr/AAADAAIAAAARAPr/AAADAAIAAAASAPr/AAADAAIAAAATAPr/AAADAAIAAAARAPj/AAADAAIAAAASAPn/AAADAAIAAAASAPv/AAADAAIAAAARAPz/AAADAAIAAACM/+//AAADAAIAAACL//D/AAADAAIAAACK//H/AAADAAIAAACK/+//AAADAAIAAACO/+//AAADAAIAAACP/+//AAADAAIAAACQ/+//AAADAAIAAACO//D/AAADAAIAAACP//H/AAADAAIAAACQ//D/AAADAAIAAACQ//H/AAADAAIAAACO//H/AAADAAIAAACS/+//AAADAAIAAACS//D/AAADAAIAAACS//H/AAADAAIAAACT//H/AAADAAIAAACU/+//AAADAAIAAACU//D/AAADAAIAAACU//H/AAADAAIAAACW/+//AAADAAIAAACW//D/AAADAAIAAACX//H/AAADAAIAAACY//D/AAADAAIAAACY/+//AAADAAIAAACZ//H/AAADAAIAAACa/+//AAADAAIAAACa//D/AAADAAIAAACc/+//AAADAAIAAACc//D/AAADAAIAAACc//H/AAADAAIAAACe//H/AAADAAIAAACe//D/AAADAAIAAACe/+//AAADAAIAAACf/+//AAADAAIAAACf//D/AAADAAIAAACg//H/AAADAAIAAACh/+//AAADAAIAAACh//D/AAADAAIAAACh//H/AAADAAIAAACJ//L/AAACAAEAAACm//b/AAAEAAEAAACn//b/AAAEAAEAAACm//X/AAAEAAEAAACl//T/AAAEAAEAAACk//P/AAAEAAEAAACj//L/AAAEAAEAAACi//H/AAAEAAEAAAA=")
+tile_set = SubResource("TileSet_lquwl")
+use_kinematic_bodies = true
+
+[node name="Coin" type="Area2D" parent="."]
+position = Vector2(298, 48)
+script = SubResource("GDScript_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin"]
+position = Vector2(3, -5)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin"]
+position = Vector2(2, -1)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Coin2" type="Area2D" parent="."]
+position = Vector2(406, 56)
+script = SubResource("GDScript_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin2"]
+position = Vector2(3, -4)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin2"]
+position = Vector2(1, -1)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Coin3" type="Area2D" parent="."]
+position = Vector2(724, 245)
+script = SubResource("GDScript_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin3"]
+position = Vector2(4, -5)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin3"]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Coin4" type="Area2D" parent="."]
+position = Vector2(993, 242)
+script = SubResource("GDScript_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin4"]
+position = Vector2(3, -5)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin4"]
+position = Vector2(3, -1)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Coin5" type="Area2D" parent="."]
+position = Vector2(1301, 247)
+script = SubResource("GDScript_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin5"]
+position = Vector2(-1, -2)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin5"]
+position = Vector2(-4, 1)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Coin6" type="Area2D" parent="."]
+position = Vector2(1531, 186)
+script = SubResource("GDScript_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin6"]
+position = Vector2(5, -5)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin6"]
+position = Vector2(3, -1)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Coin7" type="Area2D" parent="."]
+position = Vector2(1853, 68)
+script = SubResource("GDScript_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin7"]
+position = Vector2(1, -5)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin7"]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Coin8" type="Area2D" parent="."]
+position = Vector2(2344, -227)
+script = SubResource("GDScript_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin8"]
+position = Vector2(3, -3)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin8"]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Coin9" type="Area2D" parent="."]
+position = Vector2(2025, -447)
+script = SubResource("GDScript_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin9"]
+position = Vector2(3, -4)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin9"]
+position = Vector2(1, -1)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Coin10" type="Area2D" parent="."]
+position = Vector2(1578, -463)
+script = SubResource("GDScript_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin10"]
+position = Vector2(2, -3)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin10"]
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Coin11" type="Area2D" parent="."]
+position = Vector2(1210, -562)
+script = SubResource("GDScript_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin11"]
+position = Vector2(3, -3)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin11"]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Coin12" type="Area2D" parent="."]
+position = Vector2(851, -592)
+script = SubResource("GDScript_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin12"]
+position = Vector2(2, -3)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin12"]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Coin13" type="Area2D" parent="."]
+position = Vector2(480, -495)
+script = SubResource("GDScript_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin13"]
+position = Vector2(1, -3)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin13"]
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Coin14" type="Area2D" parent="."]
+position = Vector2(423, -431)
+script = SubResource("GDScript_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin14"]
+position = Vector2(2, -3)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin14"]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Coin15" type="Area2D" parent="."]
+position = Vector2(347, -365)
+script = SubResource("GDScript_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin15"]
+position = Vector2(2, -2)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin15"]
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Coin16" type="Area2D" parent="."]
+position = Vector2(-12, -347)
+script = SubResource("GDScript_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin16"]
+position = Vector2(2, -3)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin16"]
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Coin17" type="Area2D" parent="."]
+position = Vector2(-553, -318)
+script = SubResource("GDScript_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin17"]
+position = Vector2(1, -3)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin17"]
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Coin18" type="Area2D" parent="."]
+position = Vector2(-973, -390)
+script = SubResource("GDScript_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin18"]
+position = Vector2(-1, -4)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin18"]
+position = Vector2(-1, -2)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Coin19" type="Area2D" parent="."]
+position = Vector2(-1146, -499)
+script = SubResource("GDScript_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin19"]
+position = Vector2(1, -3)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin19"]
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Coin20" type="Area2D" parent="."]
+position = Vector2(-1479, 148)
+script = SubResource("GDScript_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin20"]
+position = Vector2(2, -3)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin20"]
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Coin21" type="Area2D" parent="."]
+position = Vector2(-1998, 90)
+script = SubResource("GDScript_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin21"]
+position = Vector2(2, -3)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin21"]
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Coin22" type="Area2D" parent="."]
+position = Vector2(-2298, -40)
+script = SubResource("GDScript_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin22"]
+position = Vector2(2, -3)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin22"]
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Coin23" type="Area2D" parent="."]
+position = Vector2(-2526, -44)
+script = SubResource("GDScript_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin23"]
+position = Vector2(1, 0)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin23"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Coin24" type="Area2D" parent="."]
+position = Vector2(-2798, -313)
+script = SubResource("GDScript_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin24"]
+position = Vector2(2, -3)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin24"]
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+script = SubResource("GDScript_h2yge")
+
+[node name="CoinLabel" type="Label" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_left = -2.9570003
+anchor_top = -0.86
+anchor_right = -2.9570003
+anchor_bottom = -0.86
+offset_left = 69.464355
+offset_top = -24.71997
+offset_right = 109.464355
+offset_bottom = 11.280029
+mouse_default_cursor_shape = 2
+label_settings = SubResource("LabelSettings_h2yge")
